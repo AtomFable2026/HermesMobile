@@ -16,10 +16,20 @@ jobs:
           java-version: "17"
           distribution: "temurin"
           cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Grant execute permission
         run: chmod +x gradlew
       - name: Build APK
-        run: ./gradlew assembleDebug
+        run: |
+          echo "=== Java version ==="
+          java -version
+          echo "=== Gradle wrapper ==="
+          ./gradlew --version 2>&1 | head -10
+          echo "=== Build ==="
+          ./gradlew assembleDebug 2>&1
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
